@@ -5,8 +5,12 @@ import type {
   IssueListResponse,
   IssueStatus,
   IssueSummary,
+  LinearStatus,
+  LinearSyncRun,
+  LinearTeamsResponse,
   SyncStatus,
   TokenResponse,
+  UpdateLinearConfigPayload,
   User,
   WhatsAppGroup,
   WhatsAppQr,
@@ -117,6 +121,20 @@ export const api = {
     }),
   syncStatus: () => request<SyncStatus>("/api/sync/status"),
   runSync: () => request("/api/sync/run", { method: "POST" }),
+  linearStatus: () => request<LinearStatus>("/api/linear/status"),
+  linearConnect: (api_key: string) =>
+    request<LinearTeamsResponse>("/api/linear/connect", {
+      method: "POST",
+      body: JSON.stringify({ api_key }),
+    }),
+  linearTeams: () => request<LinearTeamsResponse>("/api/linear/teams"),
+  updateLinearConfig: (payload: UpdateLinearConfigPayload) =>
+    request<LinearStatus>("/api/linear/config", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+  linearDisconnect: () => request<LinearStatus>("/api/linear/disconnect", { method: "POST" }),
+  linearSyncNow: () => request<LinearSyncRun>("/api/linear/sync", { method: "POST" }),
 };
 
 export function formatDateTime(iso: string | null | undefined): string {

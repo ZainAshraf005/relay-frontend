@@ -44,6 +44,9 @@ export interface IssueSummary {
   created_at: string;
   updated_at: string;
   last_message_at: string;
+  linear_issue_identifier: string | null;
+  linear_issue_url: string | null;
+  linear_synced_at: string | null;
 }
 
 export interface IssueListResponse {
@@ -146,4 +149,64 @@ export interface DashboardSummary {
   issues_by_group: GroupCount[];
   recent_issues: IssueSummary[];
   latest_activity: RecentActivity[];
+}
+
+export interface LinearTeam {
+  id: string;
+  key: string;
+  name: string;
+}
+
+export interface LinearTeamsResponse {
+  workspace_name: string | null;
+  teams: LinearTeam[];
+}
+
+export interface LinearSyncRun {
+  id: number;
+  trigger_type: "daily" | "manual" | string;
+  sync_date: string;
+  title: string;
+  linear_issue_id: string | null;
+  linear_issue_identifier: string | null;
+  linear_issue_url: string | null;
+  issues_count: number;
+  status: "success" | "skipped" | "failed" | string;
+  error: string | null;
+  created_at: string;
+}
+
+export interface LinearReportRecipient {
+  name: string;
+  phone: string;
+}
+
+export interface LinearStatus {
+  connected: boolean;
+  has_api_key: boolean;
+  workspace_name: string | null;
+  team_id: string | null;
+  team_name: string | null;
+  daily_sync_time: string;
+  issue_title_template: string;
+  auto_sync_enabled: boolean;
+  timezone: string;
+  pending_issues_count: number;
+  synced_issues_count: number;
+  last_synced_at: string | null;
+  last_sync_status: string;
+  last_sync_error: string | null;
+  last_linear_issue_identifier: string | null;
+  last_linear_issue_url: string | null;
+  recent_runs: LinearSyncRun[];
+  report_recipients: LinearReportRecipient[];
+}
+
+export interface UpdateLinearConfigPayload {
+  team_id: string | null;
+  team_name: string | null;
+  daily_sync_time: string;
+  issue_title_template: string;
+  auto_sync_enabled: boolean;
+  report_recipients: LinearReportRecipient[];
 }

@@ -58,3 +58,40 @@ export function ConnectionStatusBadge({ status }: { status: string }) {
     </span>
   );
 }
+
+const PILL_BASE = "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset";
+
+export function LinearIssueBadge({
+  identifier,
+  url,
+  labelPrefix = "",
+}: {
+  identifier: string | null | undefined;
+  url: string | null | undefined;
+  labelPrefix?: string;
+}) {
+  if (!identifier) {
+    return (
+      <span
+        title="Not yet synced to Linear"
+        className={`${PILL_BASE} bg-slate-50 text-slate-500 ring-slate-200 dark:bg-slate-800/40 dark:text-slate-400 dark:ring-slate-700/60`}
+      >
+        {labelPrefix}Pending
+      </span>
+    );
+  }
+  const cls = `${PILL_BASE} bg-indigo-50 font-mono text-indigo-700 ring-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/30`;
+  const label = `${labelPrefix}${identifier}`;
+  if (!url) return <span className={cls}>{label}</span>;
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      title="Open in Linear"
+      className={`${cls} hover:bg-indigo-100 dark:hover:bg-indigo-500/25`}
+    >
+      {label}
+    </a>
+  );
+}

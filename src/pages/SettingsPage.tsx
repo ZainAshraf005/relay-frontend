@@ -1,6 +1,7 @@
 import { KeyRound, Plug, RefreshCw, Save, Trash2, Unplug } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, formatDateTime } from "../api";
+import { LinearIntegrationSection } from "../components/LinearIntegrationSection";
 import { ConnectionStatusBadge } from "../components/StatusBadge";
 import type {
   AppSettings,
@@ -160,8 +161,8 @@ export function SettingsPage({ user }: { user: User }) {
       <div>
         <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Settings</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Link your WhatsApp session, pick monitored groups, configure collection rules, and manage
-          your account password.
+          Link your WhatsApp session, pick monitored groups, configure collection rules, connect
+          Linear, and manage your account password.
         </p>
       </div>
 
@@ -497,6 +498,9 @@ export function SettingsPage({ user }: { user: User }) {
           )}
         </section>
       )}
+
+      {/* Linear Integration */}
+      <LinearIntegrationSection isAdmin={isAdmin} />
 
       {/* Account Password */}
       <section className={cardCls}>

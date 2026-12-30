@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatDateTime } from "../api";
-import { IssueStatusBadge } from "../components/StatusBadge";
+import { IssueStatusBadge, LinearIssueBadge } from "../components/StatusBadge";
 import type { IssueListResponse, WhatsAppGroup } from "../types";
 
 export function IssuesPage() {
@@ -147,18 +147,19 @@ export function IssuesPage() {
                 <th className="px-4 py-3">Last activity</th>
                 <th className="px-4 py-3">Messages</th>
                 <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">Linear</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {loading && !data ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500 dark:text-slate-400">
+                  <td colSpan={9} className="px-4 py-10 text-center text-slate-500 dark:text-slate-400">
                     Loading issues...
                   </td>
                 </tr>
               ) : !data || data.items.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500 dark:text-slate-400">
+                  <td colSpan={9} className="px-4 py-10 text-center text-slate-500 dark:text-slate-400">
                     No matching issues found.
                   </td>
                 </tr>
@@ -193,6 +194,12 @@ export function IssuesPage() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <IssueStatusBadge status={issue.status} />
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      <LinearIssueBadge
+                        identifier={issue.linear_issue_identifier}
+                        url={issue.linear_issue_url}
+                      />
                     </td>
                   </tr>
                 ))

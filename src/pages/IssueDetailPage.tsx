@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, formatDateTime } from "../api";
-import { IssueStatusBadge } from "../components/StatusBadge";
+import { IssueStatusBadge, LinearIssueBadge } from "../components/StatusBadge";
 import type { IssueDetail, IssueStatus, User } from "../types";
 
 export function IssueDetailPage({ user }: { user: User }) {
@@ -74,6 +74,11 @@ export function IssueDetailPage({ user }: { user: User }) {
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs text-slate-400">#{issue.id}</span>
               <IssueStatusBadge status={issue.status} />
+              <LinearIssueBadge
+                identifier={issue.linear_issue_identifier}
+                url={issue.linear_issue_url}
+                labelPrefix="Linear: "
+              />
             </div>
             <h1 className="text-xl font-semibold text-slate-900 dark:text-white">{issue.title}</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
