@@ -1,6 +1,6 @@
-import { Radio } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { api, setToken } from "../api";
+import { RelayLogo } from "../components/RelayLogo";
 import { ThemeToggle } from "../components/ThemeToggle";
 import type { User } from "../types";
 
@@ -31,18 +31,20 @@ export function LoginPage({ onLogin }: { onLogin: (user: User, isNewSignup: bool
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+    <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 dark:bg-slate-950">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_50%_0%,rgba(16,185,129,0.10),transparent_70%),radial-gradient(40%_35%_at_85%_100%,rgba(15,23,42,0.06),transparent_70%)] dark:bg-[radial-gradient(55%_45%_at_50%_0%,rgba(16,185,129,0.16),transparent_70%),radial-gradient(40%_35%_at_85%_100%,rgba(45,212,191,0.08),transparent_70%)]"
+      />
       <div className="absolute right-5 top-5">
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/[0.06] ring-1 ring-slate-900/[0.03] dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40 dark:ring-white/[0.04]">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950">
-            <Radio className="h-5 w-5" />
-          </div>
+          <RelayLogo size="lg" />
           <div>
-            <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Relay</h1>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">Relay</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Internal WhatsApp Issue Collector
             </p>
@@ -95,7 +97,7 @@ export function LoginPage({ onLogin }: { onLogin: (user: User, isNewSignup: bool
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-emerald-500"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-shadow placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/20"
                 placeholder="Your name"
               />
             </div>
@@ -115,7 +117,7 @@ export function LoginPage({ onLogin }: { onLogin: (user: User, isNewSignup: bool
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-emerald-500"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-shadow placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/20"
               placeholder="you@company.com"
             />
           </div>
@@ -134,7 +136,7 @@ export function LoginPage({ onLogin }: { onLogin: (user: User, isNewSignup: bool
               autoComplete={mode === "signup" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-emerald-500"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-shadow placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/20"
             />
           </div>
 
@@ -147,7 +149,7 @@ export function LoginPage({ onLogin }: { onLogin: (user: User, isNewSignup: bool
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+            className="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-slate-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
           >
             {loading
               ? mode === "signup"

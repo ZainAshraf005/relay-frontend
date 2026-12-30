@@ -1,8 +1,12 @@
-import { RefreshCw } from "lucide-react";
+import { AlertCircle, Clock, ListChecks, RefreshCw, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatDateTime } from "../api";
-import { ConnectionStatusBadge, IssueStatusBadge } from "../components/StatusBadge";
+import {
+  ConnectionStatusBadge,
+  IssueStatusBadge,
+  LinearIssueBadge,
+} from "../components/StatusBadge";
 import type { DashboardSummary } from "../types";
 
 export function DashboardPage() {
@@ -43,10 +47,30 @@ export function DashboardPage() {
   if (!data) return null;
 
   const stats = [
-    { label: "Total issues", value: data.total_issues },
-    { label: "Open issues", value: data.open_issues },
-    { label: "In progress", value: data.in_progress_issues },
-    { label: "Monitored groups", value: data.monitored_groups_count },
+    {
+      label: "Total issues",
+      value: data.total_issues,
+      icon: ListChecks,
+      tint: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    },
+    {
+      label: "Open issues",
+      value: data.open_issues,
+      icon: AlertCircle,
+      tint: "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
+    },
+    {
+      label: "In progress",
+      value: data.in_progress_issues,
+      icon: Clock,
+      tint: "bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
+    },
+    {
+      label: "Monitored groups",
+      value: data.monitored_groups_count,
+      icon: Users,
+      tint: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+    },
   ];
 
   return (
@@ -75,21 +99,26 @@ export function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {stats.map((s) => (
+        {stats.map(({ label, value, icon: Icon, tint }) => (
           <div
-            key={s.label}
-            className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+            key={label}
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none"
           >
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{s.label}</div>
-            <div className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
-              {s.value}
+            <div className="flex items-center justify-between gap-3">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</div>
+              <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${tint}`}>
+                <Icon className="h-4 w-4" />
+              </div>
+            </div>
+            <div className="mt-2 text-2xl font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white">
+              {value}
             </div>
           </div>
         ))}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-2">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Recently created issues
@@ -108,15 +137,20 @@ export function DashboardPage() {
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.recent_issues.map((issue) => (
-                <Link
+                // The title link stretches over the row, so the Linear link can sit beside it
+                // instead of nesting an <a> inside another <a>.
+                <div
                   key={issue.id}
-                  to={`/issues/${issue.id}`}
-                  className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  className="relative -mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                 >
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
-                      #{issue.id} {issue.title}
-                    </div>
+                    <Link
+                      to={`/issues/${issue.id}`}
+                      className="block truncate text-sm font-medium text-slate-900 after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-slate-900 dark:text-slate-100 dark:focus-visible:after:ring-emerald-400"
+                    >
+                      <span className="tabular-nums text-slate-400 dark:text-slate-500">#{issue.id}</span>{" "}
+                      {issue.title}
+                    </Link>
                     <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                       {issue.group_name} ·{" "}
                       {issue.created_by_sender_name ?? issue.created_by_sender_id} ·{" "}
@@ -124,18 +158,24 @@ export function DashboardPage() {
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                    <span className="hidden text-xs tabular-nums text-slate-500 dark:text-slate-400 sm:inline">
                       {issue.message_count} msg
+                    </span>
+                    <span className={issue.linear_issue_url ? "relative z-10" : undefined}>
+                      <LinearIssueBadge
+                        identifier={issue.linear_issue_identifier}
+                        url={issue.linear_issue_url}
+                      />
                     </span>
                     <IssueStatusBadge status={issue.status} />
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
           <h2 className="mb-4 text-sm font-semibold text-slate-900 dark:text-white">
             Issues by group
           </h2>
@@ -154,7 +194,7 @@ export function DashboardPage() {
                       <span className="truncate font-medium text-slate-800 dark:text-slate-200">
                         {g.group_name}
                       </span>
-                      <span className="ml-2 shrink-0 text-slate-500 dark:text-slate-400">
+                      <span className="ml-2 shrink-0 tabular-nums text-slate-500 dark:text-slate-400">
                         {g.issue_count} ({g.open_count} open)
                       </span>
                     </div>
@@ -172,7 +212,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
             Latest WhatsApp activity

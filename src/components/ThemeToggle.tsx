@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const THEME_KEY = "relay_theme";
 
-export function ThemeToggle() {
+export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   useEffect(() => {
@@ -17,15 +17,21 @@ export function ThemeToggle() {
     }
   }, [dark]);
 
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+  const Icon = dark ? Sun : Moon;
+
   return (
     <button
       type="button"
       onClick={() => setDark((d) => !d)}
-      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={label}
+      title={label}
+      className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white ${
+        compact ? "h-8 w-8" : "gap-1.5 px-2.5 py-1.5"
+      }`}
     >
-      {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-      <span>{dark ? "Light" : "Dark"}</span>
+      <Icon className={compact ? "h-4 w-4" : "h-3.5 w-3.5"} />
+      {!compact && <span>{dark ? "Light" : "Dark"}</span>}
     </button>
   );
 }
